@@ -1,0 +1,6 @@
+# Core: the MCP server framework (the FTS backend uses only the stdlib).
+# Pinned to the 1.x line for the stable FastMCP server API.
+mcp>=1.2.0,<2.0.0
+
+# Optional: enable the Chroma vector backend with RAG_BACKEND=chroma
+# chromadb>=0.5.0
