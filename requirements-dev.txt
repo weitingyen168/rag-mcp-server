@@ -1,0 +1,3 @@
+# Testing dependencies (offline; the chunker/store tests use synthetic text
+# and the stdlib SQLite FTS5 backend, so no external services are required).
+pytest>=8.0.0

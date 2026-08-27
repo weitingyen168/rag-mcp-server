@@ -1,5 +1,7 @@
 # RAG Document Search — MCP Server
 
+![CI](https://github.com/weitingyen168/rag-mcp-server/actions/workflows/ci.yml/badge.svg)
+
 A retrieval-augmented-generation backend that lets AI assistants search a
 document set and answer questions grounded in real sources. It's exposed as a
 **Model Context Protocol (MCP)** server, so any MCP-compatible client can call
