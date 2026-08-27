@@ -1,0 +1,8 @@
+[run]
+source = .
+omit =
+    tests/*
+    .venv/*
+    # Optional Chroma vector backend; requires the extra `chromadb` dependency
+    # that is not installed by default, so it is not exercised in CI.
+    store_chroma.py

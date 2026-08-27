@@ -1,6 +1,8 @@
 # RAG Document Search — MCP Server
 
 ![CI](https://github.com/weitingyen168/rag-mcp-server/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.11-blue.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 A retrieval-augmented-generation backend that lets AI assistants search a
 document set and answer questions grounded in real sources. It's exposed as a
@@ -72,9 +74,19 @@ All tunables are in `config.py`: `DOCS_DIR`, `BACKEND`, `CHUNK_SIZE`,
 ```bash
 python tests/test_chunker.py
 python tests/test_store.py
-# or: pytest -q
+# or run the full suite with coverage (configured in pytest.ini):
+pytest
 ```
-Tests use synthetic, generated text only — no datasets are bundled.
+Tests use synthetic, generated text only — no datasets are bundled. Coverage is
+reported for the source modules via `pytest-cov`; the well-tested core
+(`chunker`, `store`, `config`) sits above 80%, while the I/O entry points
+(`ingest.py`, `server.py`) are exercised manually rather than in unit tests.
+
+## Results / Output
+The MCP `search` tool returns ranked passages as structured records, each with
+the source `path`, `chunk_index`, matched `content`, and a relevance `score`
+(BM25 for the FTS5 backend). An MCP-compatible client receives these as the tool
+result and can ground its answer in the returned passages.
 
 ## License
 MIT © 2026 Wei-Ting Yen
