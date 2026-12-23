@@ -37,7 +37,9 @@ class FtsStore:
         terms = [t for t in query.replace('"', " ").split() if t]
         if not terms:
             return []
-        match = " ".join(f'"{t}"' for t in terms)
+        # Match any term, not all of them: a full question ("how does the dino
+        # float") rarely has every word in one chunk. BM25 ranks the best first.
+        match = " OR ".join(f'"{t}"' for t in terms)
         cur = self.conn.execute(
             "SELECT path, chunk_index, content, bm25(docs) AS score "
             "FROM docs WHERE docs MATCH ? ORDER BY score LIMIT ?",
