@@ -29,6 +29,18 @@ def test_search_ranks_and_limits():
     s.close()
 
 
+def test_question_matches_without_every_word():
+    s = _store()
+    s.add("dino", ["Buoyancy makes the dino float", "The dino has a red board"])
+    s.add("other", ["Quarterly sales report"])
+    hits = s.search("how does the dino float?")
+    assert [h["content"] for h in hits] == [
+        "Buoyancy makes the dino float",  # more words match, so it ranks first
+        "The dino has a red board",
+    ]
+    s.close()
+
+
 def test_delete_path_removes_chunks():
     s = _store()
     s.add("doc-a", ["hello there"])

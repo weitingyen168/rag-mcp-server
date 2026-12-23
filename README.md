@@ -20,7 +20,7 @@ documents/ ──▶ chunker ──▶ index (FTS5 or Chroma)
                                   │
       MCP client ──(search)──▶ server.py ──▶ ranked passages
                                   ▲
-        ingest.py --incremental ──┘  only re-indexes changed files
+        ingest.py ────────────────┘  only re-indexes changed files
 ```
 
 ## Quick start
