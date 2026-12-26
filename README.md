@@ -11,8 +11,8 @@ Two interchangeable backends:
 - **SQLite FTS5** keyword search — the default, **zero heavy dependencies**.
 - **Chroma** vector database — semantic search (`RAG_BACKEND=chroma`).
 
-> Clean-room implementation written from scratch to demonstrate RAG + MCP
-> engineering. **Ships with no documents or data** — you add your own.
+> **Ships with no documents or data.** Add your own `.md` or `.txt` files and it
+> indexes them.
 
 ## How it works
 ```
